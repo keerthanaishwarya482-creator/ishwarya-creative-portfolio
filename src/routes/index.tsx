@@ -212,6 +212,7 @@ function Contact() {
   };
   const links = [
     { k: "Email", v: profile.email, href: `mailto:${profile.email}` },
+    { k: "Phone", v: "+91 88385 16010", href: `tel:${profile.phone}` },
     { k: "GitHub", v: "keerthanaishwarya482-creator", href: profile.github },
     { k: "LinkedIn", v: "ishwarya-venkatesh", href: profile.linkedin },
   ];
@@ -227,7 +228,7 @@ function Contact() {
             <ul className="mt-8 space-y-3">
               {links.map((l) => (
                 <li key={l.k}>
-                  <a href={l.href} target={l.k === "Email" ? undefined : "_blank"} rel="noreferrer" className="flex items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-primary/50">
+                  <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-primary/50">
                     <span className="min-w-0"><span className="block text-xs text-muted-foreground">{l.k}</span><span className="block truncate text-sm font-medium">{l.v}</span></span>
                     <span className="text-muted-foreground">↗</span>
                   </a>
