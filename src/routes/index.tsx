@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
@@ -184,7 +184,7 @@ function Index() {
       </main>
       <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t border-border px-5 py-10 text-sm text-muted-foreground md:px-8">
         <span>© {new Date().getFullYear()} Ishwarya V</span>
-        <a href="#top" className="hover:text-foreground">Back to top ↑</a>
+        <span className="flex gap-6"><Link to="/login" className="opacity-60 hover:text-foreground hover:opacity-100">Admin</Link><a href="#top" className="hover:text-foreground">Back to top ↑</a></span>
       </footer>
     </div>
   );
@@ -213,6 +213,7 @@ function Contact() {
   const links = [
     { k: "Email", v: profile.email, href: `mailto:${profile.email}` },
     { k: "Phone", v: "+91 88385 16010", href: `tel:${profile.phone}` },
+    { k: "WhatsApp", v: "Chat on WhatsApp", href: `https://wa.me/918838516010?text=${encodeURIComponent("Hi Ishwarya! I came across your portfolio and would love to connect.")}` },
     { k: "GitHub", v: "keerthanaishwarya482-creator", href: profile.github },
     { k: "LinkedIn", v: "ishwarya-venkatesh", href: profile.linkedin },
   ];
