@@ -2,9 +2,9 @@
 // Leave a value as "" if you don't have it yet — the site hides or labels it.
 export const profile = {
   name: "ISHWARYA V",
-  email: "", // e.g. "you@example.com" — enables the contact form
-  github: "", // e.g. "https://github.com/your-username"
-  linkedin: "",
+  email: "keerthanaishwarya481@gmail.com", // enables the contact form
+  github: "https://github.com/keerthanaishwarya482-creator",
+  linkedin: "https://www.linkedin.com/in/ishwarya-venkatesh-708b7a392",
 };
 
 export type Project = {
