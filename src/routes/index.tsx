@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { sendContactMessage } from "@/lib/contact.functions";
+import { contactSchema } from "@/lib/contact.schema";
 import portrait from "@/assets/ishwarya_portrait.png.asset.json";
 import { Nav } from "@/components/portfolio/Nav";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -128,14 +132,13 @@ function Index() {
         {/* PROJECTS */}
         <section id="projects" className={wrap}>
           <SectionTitle label="Projects" title="Selected work." sub="Practical projects built while learning — each one solving a real problem." />
-          <div className="grid gap-5 md:grid-cols-6">
+          <div className="grid gap-5 md:grid-cols-2">
             {projects.map((p, i) => {
-              const big = i < 2;
-              const src = p.sourceUrl || gh;
+                            const src = p.sourceUrl || gh;
               return (
-                <Reveal key={p.title} delay={(i % 3) * 80} className={`h-full ${big ? "md:col-span-3" : "md:col-span-2"}`}>
+                <Reveal key={p.title} delay={(i % 3) * 80} className="h-full">
                   <article className="glow-card group flex h-full flex-col overflow-hidden">
-                    <div className={`relative overflow-hidden border-b border-border ${big ? "h-44" : "h-32"}`} aria-hidden="true">
+                    <div className={`relative overflow-hidden border-b border-border h-40`} aria-hidden="true">
                       <div className="bg-grid absolute inset-0 opacity-70" />
                       <div className="aura absolute -right-10 -top-10 h-48 w-48 transition-transform duration-700 group-hover:scale-125" />
                       <span className="absolute bottom-3 left-5 font-display text-6xl font-extrabold text-foreground/10">0{i + 1}</span>
@@ -189,10 +192,23 @@ function Index() {
 
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const submit = (e: FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const send = useServerFn(sendContactMessage);
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`Hello from ${form.name}`)}&body=${encodeURIComponent(body)}`;
+    const parsed = contactSchema.safeParse(form);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Please check the form"); return; }
+    setSending(true);
+    try {
+      const res = await send({ data: parsed.data });
+      if (!res.ok) throw new Error();
+      toast.success("Message sent!", { description: "Thanks for reaching out — I'll get back to you soon." });
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      toast.error("Couldn't send your message", { description: `Please try again or email me at ${profile.email}.` });
+    } finally {
+      setSending(false);
+    }
   };
   const links = [
     { k: "Email", v: profile.email, href: `mailto:${profile.email}` },
@@ -222,16 +238,16 @@ function Contact() {
           <Reveal delay={120}>
             <form onSubmit={submit} className="space-y-4">
               <label className="block text-sm text-muted-foreground">Name
-                <input required className="field mt-2" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <input required maxLength={100} className="field mt-2" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </label>
               <label className="block text-sm text-muted-foreground">Email
-                <input required type="email" className="field mt-2" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <input required maxLength={255} type="email" className="field mt-2" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </label>
               <label className="block text-sm text-muted-foreground">Message
-                <textarea required rows={5} className="field mt-2 resize-none" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+                <textarea required maxLength={2000} rows={5} className="field mt-2 resize-none" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
               </label>
-              <button type="submit" className="btn-primary w-full justify-center">Send message</button>
-              <p className="text-center text-xs text-muted-foreground">Opens your email app with your message ready to go.</p>
+              <button type="submit" disabled={sending} className="btn-primary w-full justify-center disabled:opacity-60">{sending ? "Sending…" : "Send message"}</button>
+              <p className="text-center text-xs text-muted-foreground">Prefer email? <a href={`mailto:${profile.email}`} className="text-foreground underline-offset-4 hover:underline">Write to me directly</a>.</p>
             </form>
           </Reveal>
         </div>
