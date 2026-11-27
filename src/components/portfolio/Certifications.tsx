@@ -21,9 +21,16 @@ export function Certifications() {
             <Reveal key={certificate.fileUrl} delay={(index % 2) * 80} className="h-full">
               <article className="glow-card flex h-full flex-col overflow-hidden">
                 {certificate.imageUrl ? (
-                  <img src={certificate.imageUrl} alt={certificate.title} loading="lazy" className="aspect-[4/3] w-full border-b border-border bg-secondary object-contain p-4" />
+                  <img
+                    src={certificate.imageUrl}
+                    alt={certificate.title}
+                    loading="lazy"
+                    className={`w-full border-b border-border bg-secondary object-contain p-4 ${
+                      certificate.orientation === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"
+                    }`}
+                  />
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center border-b border-border bg-secondary">
+                  <div className="flex aspect-[3/4] items-center justify-center border-b border-border bg-secondary">
                     <FileText className="h-16 w-16 text-primary" aria-hidden="true" />
                   </div>
                 )}
