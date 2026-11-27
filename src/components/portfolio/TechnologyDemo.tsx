@@ -166,8 +166,8 @@ export function TechnologyDemo() {
             if (from && to) pulse.mesh.position.copy(from).lerp(to, progress - index);
           }
         }
-        const moved = controls.update();
-        if (running.current || moved) renderer.render(scene, camera);
+        controls.update();
+        renderer.render(scene, camera);
       });
       setStatus("ready");
       teardown = () => {
