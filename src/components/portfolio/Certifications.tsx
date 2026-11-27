@@ -2,6 +2,7 @@ import { Award, ArrowUpRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { certifications } from "@/data/certifications";
 import { Reveal } from "./Reveal";
+import { HoloPanel } from "./HoloPanel";
 
 export function Certifications() {
   return (
@@ -19,16 +20,18 @@ export function Certifications() {
         <div className="grid gap-5 sm:grid-cols-2">
           {certifications.map((certificate, index) => (
             <Reveal key={certificate.fileUrl} delay={(index % 2) * 80} className="h-full">
-              <article className="glow-card flex h-full flex-col overflow-hidden">
+              <HoloPanel as="article" className="cert-panel flex h-full flex-col overflow-hidden">
                 {certificate.imageUrl ? (
+                  <div className="overflow-hidden border-b border-border bg-secondary">
                   <img
                     src={certificate.imageUrl}
                     alt={certificate.title}
                     loading="lazy"
-                    className={`w-full border-b border-border bg-secondary object-contain p-4 ${
+                    className={`cert-image w-full object-contain p-4 ${
                       certificate.orientation === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"
                     }`}
                   />
+                  </div>
                 ) : (
                   <div className="flex aspect-[3/4] items-center justify-center border-b border-border bg-secondary">
                     <FileText className="h-16 w-16 text-primary" aria-hidden="true" />
@@ -44,7 +47,7 @@ export function Certifications() {
                     </Button>
                   </div>
                 </div>
-              </article>
+              </HoloPanel>
             </Reveal>
           ))}
         </div>

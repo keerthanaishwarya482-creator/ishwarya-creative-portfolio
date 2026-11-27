@@ -4,3 +4,8 @@
 - [x] Add Certifications section and navigation entry
 - [x] Display the owner's certificates — five uploaded, shown as pictures
 - [x] Add interactive technology-themed 3D animation demo
+- [x] Build a full-body robot and cinematic laboratory hero
+- [x] Add greetings, pointer tracking, and dismissible companion messages
+- [x] Upgrade section effects while preserving all content and links
+- [x] Verify desktop/mobile, accessibility, and existing navigation
+- [x] Add fullscreen and exit-fullscreen controls to the processor demo

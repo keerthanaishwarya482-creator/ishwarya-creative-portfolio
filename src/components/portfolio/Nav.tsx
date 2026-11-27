@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const links = ["About", "Skills", "Projects", "Certifications", "Services", "Contact"];
 
@@ -21,10 +22,10 @@ export function Nav() {
           ))}
         </ul>
         <div className="hidden lg:block"><a href="#contact" className="btn-primary !py-2 !text-sm">Let's talk</a></div>
-        <button className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+        <Button variant="ghost" size="icon" className="flex flex-col gap-1.5 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
           <span className={`h-px w-5 bg-foreground transition-transform duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
           <span className={`h-px w-5 bg-foreground transition-transform duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
-        </button>
+        </Button>
       </nav>
       {open && (
         <ul id="mobile-menu" className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-3xl border border-border bg-background/90 p-4 backdrop-blur-xl lg:hidden">

@@ -31,3 +31,6 @@ use the editor.
 
 - Keep owner-supplied certificate records in `src/data/certifications.ts` and render them through the portfolio Certifications section; separate records from presentation so uploaded documents can be added without changing the page layout.
 - Load Three.js and its controls inside the technology demo's browser effect, resolve scene colors from CSS tokens, and dispose graphics on unmount; this keeps SSR safe and avoids leaked GPU resources.
+- Keep the robot's original model, laboratory, browser runtime, and React message interface separate; lazy-load the runtime from an effect so the portfolio remains server-renderable and a licensed model can replace the original independently.
+- Merge static meshes only within each movable robot joint and resolve materials from global CSS tokens; this reduces draw calls without breaking articulation or theme consistency.
+- Expand the processor demo through the browser Fullscreen API with an overlay fallback and synchronized exit controls; this supports restricted previews and browsers without element fullscreen.

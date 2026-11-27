@@ -9,7 +9,11 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { Certifications } from "@/components/portfolio/Certifications";
 import { TechnologyDemo } from "@/components/portfolio/TechnologyDemo";
+import { RobotHero } from "@/components/robot/RobotHero";
+import { HoloPanel } from "@/components/portfolio/HoloPanel";
 import { profile, projects } from "@/data/profile";
+import { Code2, Database, Server, Wrench } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const gh = profile.github;
 
@@ -22,18 +26,16 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Computer Science student creating beautiful, interactive and meaningful digital experiences." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: portrait.url },
-      { name: "twitter:image", content: portrait.url },
     ],
   }),
   component: Index,
 });
 
 const skills = [
-  { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "React"] },
-  { group: "Backend", items: ["Python", "Flask", "Node.js", "Express"] },
-  { group: "Database", items: ["MySQL", "MongoDB"] },
-  { group: "Tools", items: ["Git", "GitHub", "VS Code"] },
+  { group: "Frontend", icon: Code2, items: ["HTML", "CSS", "JavaScript", "React"] },
+  { group: "Backend", icon: Server, items: ["Python", "Flask", "Node.js", "Express"] },
+  { group: "Database", icon: Database, items: ["MySQL", "MongoDB"] },
+  { group: "Tools", icon: Wrench, items: ["Git", "GitHub", "VS Code"] },
 ];
 
 const services = [
@@ -64,10 +66,10 @@ function Index() {
       <Nav />
       <main className="relative">
         {/* HERO */}
-        <section className="mx-auto grid min-h-screen max-w-6xl items-center gap-14 px-5 pb-16 pt-32 md:grid-cols-12 md:px-8">
-          <div className="enter min-w-0 md:col-span-7">
+        <RobotHero>
+          <div className="enter hero-introduction min-w-0">
             <span className="badge"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Open to opportunities</span>
-            <h1 className="mt-6 whitespace-nowrap text-[13vw] font-extrabold leading-none tracking-[-0.04em] md:text-[6.5vw] xl:text-[5.5rem]">
+            <h1 className="hero-name mt-6 whitespace-nowrap font-extrabold leading-none">
               ISHWARYA <span className="text-gradient">V</span>
             </h1>
             <div className="mt-6 space-y-1 font-display text-2xl font-semibold md:text-3xl">
@@ -78,42 +80,43 @@ function Index() {
               Hi, I'm Ishwarya V — a Computer Science student who enjoys creating beautiful, interactive, and meaningful digital experiences.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="btn-primary">Explore My Work →</a>
-              <a href="#contact" className="btn-ghost">Let's Connect</a>
-              <a href="#technology" className="btn-ghost">3D Demo ↗</a>
+              <Button asChild className="btn-primary h-auto"><a href="#projects">Explore My Work →</a></Button>
+              <Button asChild variant="outline" className="btn-ghost h-auto"><a href="#contact">Let's Connect</a></Button>
+              <Button asChild variant="outline" className="btn-ghost h-auto"><a href="#technology">3D Demo ↗</a></Button>
             </div>
           </div>
-          <div className="enter enter-late relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-            <div className="aura absolute inset-0 scale-110 opacity-70" aria-hidden="true" />
-            <div className="portrait-frame relative">
-              <div className="overflow-hidden rounded-[calc(2rem-1px)] bg-card">
-                <img src={portrait.url} alt="Portrait of Ishwarya V" className="portrait aspect-[4/5] w-full object-cover object-top" />
-              </div>
-            </div>
-            <div className="glow-card absolute -bottom-5 -left-4 w-max px-4 py-3 text-sm backdrop-blur md:-left-8">
-              <p className="text-xs text-muted-foreground">Based in</p>
-              <p className="font-semibold">Tamil Nadu, India</p>
-            </div>
-          </div>
-        </section>
+        </RobotHero>
 
         {/* ABOUT */}
-        <TechnologyDemo />
-        <section id="about" className={wrap}>
+        <section id="about" className={`${wrap} about-lab`}>
+          <div className="about-shapes" aria-hidden="true"><span /><span /><span /></div>
           <SectionTitle label="About" title="Where technology meets design." />
-          <div className="grid gap-5 md:grid-cols-3">
-            <Reveal className="glow-card p-8 md:col-span-2">
+          <div className="grid gap-8 md:grid-cols-12">
+            <Reveal className="relative mx-auto w-full max-w-xs md:col-span-4 md:max-w-none">
+              <div className="portrait-frame relative">
+                <div className="overflow-hidden rounded-[calc(2rem-1px)] bg-card">
+                  <img src={portrait.url} alt="Portrait of Ishwarya V" className="portrait aspect-[4/5] w-full object-cover object-top" />
+                </div>
+              </div>
+              <div className="glow-card absolute -bottom-5 -left-3 w-max px-4 py-3 text-sm backdrop-blur">
+                <p className="text-xs text-muted-foreground">Based in</p>
+                <p className="font-semibold">Tamil Nadu, India</p>
+              </div>
+            </Reveal>
+            <Reveal delay={80} className="holo-panel p-8 md:col-span-5">
               <div className="space-y-5 leading-relaxed text-muted-foreground">
                 <p>I'm studying B.Sc. Computer Science at Bon Secours College for Women. Most of my learning happens by building: small websites, practical tools and projects that solve real, everyday problems.</p>
                 <p>I enjoy creative web design and frontend development, and I'm always picking up new technologies along the way. What I love most is turning a rough idea into an interactive website that feels clear and considered.</p>
               </div>
             </Reveal>
-            <Reveal delay={120} className="grid gap-5">
-              <div className="glow-card p-6"><p className="text-xs uppercase tracking-wider text-muted-foreground">Studying</p><p className="mt-2 font-display text-xl font-semibold">B.Sc. Computer Science</p></div>
-              <div className="glow-card p-6"><p className="text-xs uppercase tracking-wider text-muted-foreground">Projects built</p><p className="mt-2 font-display text-3xl font-bold text-gradient">{projects.length}+</p></div>
+            <Reveal delay={160} className="grid gap-5 md:col-span-3">
+              <div className="holo-panel p-6"><p className="text-xs uppercase tracking-wider text-muted-foreground">Studying</p><p className="mt-2 font-display text-xl font-semibold">B.Sc. Computer Science</p></div>
+              <div className="holo-panel p-6"><p className="text-xs uppercase tracking-wider text-muted-foreground">Projects built</p><p className="mt-2 font-display text-3xl font-bold text-gradient">{projects.length}+</p></div>
             </Reveal>
           </div>
         </section>
+
+        <TechnologyDemo />
 
         {/* SKILLS */}
         <section id="skills" className={wrap}>
@@ -121,7 +124,8 @@ function Index() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((s, i) => (
               <Reveal key={s.group} delay={i * 80} className="h-full">
-                <div className="glow-card h-full p-6">
+                <HoloPanel className="h-full p-6">
+                  <s.icon className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
                   <div className="flex items-center justify-between">
                     <h3 className="font-display text-xl font-semibold">{s.group}</h3>
                     <span className="text-xs text-muted-foreground">0{i + 1}</span>
@@ -129,7 +133,7 @@ function Index() {
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {s.items.map((it) => <li key={it} className="pill">{it}</li>)}
                   </ul>
-                </div>
+                </HoloPanel>
               </Reveal>
             ))}
           </div>
@@ -143,7 +147,7 @@ function Index() {
                             const src = p.sourceUrl || gh;
               return (
                 <Reveal key={p.title} delay={(i % 3) * 80} className="h-full">
-                  <article className="glow-card group flex h-full flex-col overflow-hidden">
+                  <HoloPanel as="article" className="group flex h-full flex-col overflow-hidden">
                     <div className={`relative overflow-hidden border-b border-border h-40`} aria-hidden="true">
                       <div className="bg-grid absolute inset-0 opacity-70" />
                       <div className="aura absolute -right-10 -top-10 h-48 w-48 transition-transform duration-700 group-hover:scale-125" />
@@ -163,7 +167,7 @@ function Index() {
                         </a>
                       </div>
                     </div>
-                  </article>
+                  </HoloPanel>
                 </Reveal>
               );
             })}
@@ -227,8 +231,8 @@ function Contact() {
   ];
   return (
     <section id="contact" className={wrap}>
-      <div className="glow-card relative overflow-hidden p-6 md:p-12">
-        <div className="aura pointer-events-none absolute -right-40 -top-40 h-96 w-96" aria-hidden="true" />
+      <div className="contact-terminal relative overflow-hidden border-y border-border p-6 md:p-12">
+        <div className="contact-network pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative grid gap-12 md:grid-cols-2">
           <Reveal>
             <span className="badge">Contact</span>
@@ -256,7 +260,7 @@ function Contact() {
               <label className="block text-sm text-muted-foreground">Message
                 <textarea required maxLength={2000} rows={5} className="field mt-2 resize-none" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
               </label>
-              <button type="submit" disabled={sending} className="btn-primary w-full justify-center disabled:opacity-60">{sending ? "Sending…" : "Send message"}</button>
+              <Button type="submit" disabled={sending} className="btn-primary h-auto w-full justify-center disabled:opacity-60">{sending ? "Sending…" : "Send message"}</Button>
               <p className="text-center text-xs text-muted-foreground">Prefer email? <a href={`mailto:${profile.email}`} className="text-foreground underline-offset-4 hover:underline">Write to me directly</a>.</p>
             </form>
           </Reveal>

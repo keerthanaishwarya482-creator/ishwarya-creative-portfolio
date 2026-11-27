@@ -1,14 +1,42 @@
 import { useEffect, useRef, useState } from "react";
-import { Cpu, Pause, Play, RotateCcw } from "lucide-react";
+import { Cpu, Maximize2, Minimize2, Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Color, Group, WebGLRenderer } from "three";
 
 export function TechnologyDemo() {
   const host = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const running = useRef(true);
   const reset = useRef<(() => void) | null>(null);
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState("loading");
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setFullscreen(document.fullscreenElement === stage.current);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const el = stage.current;
+    if (!el) return;
+    if (document.fullscreenElement) { await document.exitFullscreen().catch(() => {}); return; }
+    if (fullscreen) { setFullscreen(false); return; }
+    if (el.requestFullscreen) {
+      try { await el.requestFullscreen(); return; } catch { /* Safari / restricted frame: use expanded overlay */ }
+    }
+    setFullscreen(true);
+  };
+
+  useEffect(() => {
+    if (!fullscreen || document.fullscreenElement) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFullscreen(false); };
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = overflow; };
+  }, [fullscreen]);
 
   useEffect(() => {
     const element = host.current;
@@ -202,15 +230,18 @@ export function TechnologyDemo() {
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-glow" />CREATIVE CORE / 01</span>
       </div>
+      <div ref={stage} className={`technology-stage ${fullscreen ? "is-fullscreen" : ""}`}>
       <div ref={host} className="technology-scene mt-4" data-status={status}>
         {status !== "ready" && <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{status === "loading" ? "Loading 3D…" : "3D is unavailable in this browser."}</div>}
       </div>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+      <div className="technology-controls mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <span className="font-display text-sm text-muted-foreground">Code. Connect. Create.</span>
         <div className="flex gap-2">
           <Button variant="outline" size="icon" disabled={status !== "ready"} aria-label={paused ? "Play animation" : "Pause animation"} title={paused ? "Play animation" : "Pause animation"} onClick={() => { running.current = paused; setPaused(!paused); }}>{paused ? <Play /> : <Pause />}</Button>
           <Button variant="outline" size="icon" disabled={status !== "ready"} aria-label="Reset 3D view" title="Reset 3D view" onClick={() => reset.current?.()}><RotateCcw /></Button>
+          <Button variant="outline" size="icon" disabled={status !== "ready"} aria-label={fullscreen ? "Exit fullscreen" : "View fullscreen"} title={fullscreen ? "Exit fullscreen" : "View fullscreen"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</Button>
         </div>
+      </div>
       </div>
     </section>
   );
