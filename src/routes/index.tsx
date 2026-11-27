@@ -8,6 +8,7 @@ import portrait from "@/assets/ishwarya_portrait.png.asset.json";
 import { Nav } from "@/components/portfolio/Nav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { Certifications } from "@/components/portfolio/Certifications";
+import { TechnologyDemo } from "@/components/portfolio/TechnologyDemo";
 import { profile, projects } from "@/data/profile";
 
 const gh = profile.github;
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Computer Science student creating beautiful, interactive and meaningful digital experiences." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: portrait.url },
+      { name: "twitter:image", content: portrait.url },
     ],
   }),
   component: Index,
@@ -77,6 +80,7 @@ function Index() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="btn-primary">Explore My Work →</a>
               <a href="#contact" className="btn-ghost">Let's Connect</a>
+              <a href="#technology" className="btn-ghost">3D Demo ↗</a>
             </div>
           </div>
           <div className="enter enter-late relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
@@ -94,6 +98,7 @@ function Index() {
         </section>
 
         {/* ABOUT */}
+        <TechnologyDemo />
         <section id="about" className={wrap}>
           <SectionTitle label="About" title="Where technology meets design." />
           <div className="grid gap-5 md:grid-cols-3">
