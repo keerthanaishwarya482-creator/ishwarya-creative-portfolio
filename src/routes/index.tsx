@@ -7,6 +7,7 @@ import { contactSchema } from "@/lib/contact.schema";
 import portrait from "@/assets/ishwarya_portrait.png.asset.json";
 import { Nav } from "@/components/portfolio/Nav";
 import { Reveal } from "@/components/portfolio/Reveal";
+import { Certifications } from "@/components/portfolio/Certifications";
 import { profile, projects } from "@/data/profile";
 
 const gh = profile.github;
@@ -163,6 +164,8 @@ function Index() {
             })}
           </div>
         </section>
+
+        <Certifications />
 
         {/* SERVICES */}
         <section id="services" className={wrap}>

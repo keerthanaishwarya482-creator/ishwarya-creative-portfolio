@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep owner-supplied certificate records in `src/data/certifications.ts` and render them through the portfolio Certifications section; separate records from presentation so uploaded documents can be added without changing the page layout.
