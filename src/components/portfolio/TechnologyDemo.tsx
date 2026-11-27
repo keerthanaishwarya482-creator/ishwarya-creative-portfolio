@@ -154,6 +154,7 @@ export function TechnologyDemo() {
         previous = now;
         if (!visible || document.hidden) return;
         controls.autoRotate = running.current;
+        controls.enableDamping = running.current;
         if (running.current) {
           time += delta;
           core.position.y = Math.sin(time * 0.7) * 0.09;
@@ -165,8 +166,8 @@ export function TechnologyDemo() {
             if (from && to) pulse.mesh.position.copy(from).lerp(to, progress - index);
           }
         }
-        controls.update();
-        renderer.render(scene, camera);
+        const moved = controls.update();
+        if (running.current || moved) renderer.render(scene, camera);
       });
       setStatus("ready");
       teardown = () => {
