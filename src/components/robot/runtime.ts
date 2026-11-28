@@ -3,6 +3,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { gsap } from "gsap";
 import { createRobot, type RobotPalette } from "./model";
 import { createLaboratory } from "./laboratory";
+import { robotPose } from "./motion";
 
 export type RobotSceneControls = { greet: () => void; setPaused: (value: boolean) => void; dispose: () => void };
 
@@ -11,7 +12,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, host.clientWidth < 700 ? 1 : 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = host.clientWidth >= 700;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   host.appendChild(canvas);
@@ -40,12 +41,12 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 80);
   const robot = createRobot(palette);
   robot.root.position.x = 2.7;
-  robot.root.rotation.y = -0.12;
+  robot.root.rotation.y = -0.2;
   scene.add(robot.root);
   const lab = createLaboratory(palette, host.clientWidth < 700);
   scene.add(lab.root);
-  scene.add(new THREE.HemisphereLight(palette.armor, palette.blue, 1.35));
-  const key = new THREE.DirectionalLight(palette.armor, 3.5);
+  scene.add(new THREE.HemisphereLight(palette.armor, palette.metal, 0.85));
+  const key = new THREE.DirectionalLight(palette.armor, 2.6);
   key.position.set(-3, 8, 6);
   key.castShadow = renderer.shadowMap.enabled;
   key.shadow.mapSize.set(1024, 1024);
@@ -53,13 +54,13 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   key.shadow.camera.top = 7; key.shadow.camera.bottom = -7;
   key.shadow.bias = -0.0005;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(palette.cyan, 2.5);
+  const rim = new THREE.DirectionalLight(palette.cyan, 1.5);
   rim.position.set(6, 4, -3);
   scene.add(rim);
   const violet = new THREE.PointLight(palette.violet, 15, 14);
   violet.position.set(-3, 3, -3);
   scene.add(violet);
-  const coreLight = new THREE.PointLight(palette.blue, 1.8, 2.5);
+  const coreLight = new THREE.PointLight(palette.blue, 0.5, 2.5);
   coreLight.position.set(2.7, 3.7, 0.8);
   scene.add(coreLight);
   const pointer = new THREE.Vector2();
@@ -149,6 +150,12 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   resize();
   let previous = performance.now();
   let ready = false;
+  const debugWindow = window as Window & { __robot?: { lookAt: (x: number, y: number) => void; sim: (seconds: number) => void; readonly pose: ReturnType<typeof robotPose> } };
+  if (import.meta.env.DEV) debugWindow.__robot = {
+    lookAt: (x, y) => { target.set(x, y); dirty = true; },
+    sim: (seconds) => { time += Math.max(0, seconds); dirty = true; },
+    get pose() { return robotPose(time, target.x, target.y, greeting.amount, greeting.wave); },
+  };
   renderer.setAnimationLoop(() => {
     const now = performance.now();
     const rawDelta = (now - previous) / 1000;
@@ -158,17 +165,21 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
     const damping = 1 - Math.exp(-4 * delta);
     if (!paused) {
       time += delta;
-      robot.head.rotation.y = THREE.MathUtils.lerp(robot.head.rotation.y, THREE.MathUtils.clamp(target.x * 0.38, -0.38, 0.38), damping);
-      robot.head.rotation.x = THREE.MathUtils.lerp(robot.head.rotation.x, THREE.MathUtils.clamp(-target.y * 0.18, -0.18, 0.18), damping);
-      robot.body.rotation.y = THREE.MathUtils.lerp(robot.body.rotation.y, target.x * 0.09, damping);
-      robot.body.position.y = Math.sin(time * 1.5) * 0.012;
-      robot.chest.scale.z = 1 + Math.sin(time * 1.5) * 0.015;
-      const blink = time % 5.2;
-      robot.eyes.scale.y = blink > 4.9 ? Math.max(0.06, Math.abs(blink - 5.04) / 0.14) : 1;
+      const pose = robotPose(time, target.x, target.y, greeting.amount, greeting.wave);
+      robot.head.rotation.y = THREE.MathUtils.lerp(robot.head.rotation.y, pose.headYaw, damping);
+      robot.head.rotation.x = THREE.MathUtils.lerp(robot.head.rotation.x, pose.headPitch, damping);
+      robot.head.rotation.z = pose.headRoll;
+      robot.body.rotation.y = THREE.MathUtils.lerp(robot.body.rotation.y, target.x * 0.06, damping);
+      robot.body.rotation.z = Math.sin(time * 0.6) * 0.004;
+      robot.body.position.y = pose.breath;
+      robot.chest.scale.z = 1 + pose.breath;
+      robot.eyes.scale.y = pose.blink;
       robot.eyes.position.x = target.x * 0.017;
-      if (shoulder) shoulder.rotation.z = 0.075 + greeting.amount * 2.25;
-      if (elbow) elbow.rotation.x = -0.09 - greeting.amount * 0.65 - elapsed * 0.08;
-      if (wrist) wrist.rotation.z = greeting.amount * Math.sin(greeting.wave * Math.PI * 6) * 0.22;
+      if (shoulder) shoulder.rotation.z = pose.shoulder;
+      if (elbow) elbow.rotation.x = pose.elbow - elapsed * 0.04;
+      if (wrist) wrist.rotation.z = pose.wrist;
+      const restingShoulder = robot.shoulders[0];
+      if (restingShoulder) restingShoulder.rotation.z = -0.08 - Math.sin(time * 0.7) * 0.012;
       lab.halo.rotation.z = time * 0.055;
       lab.particles.position.y = Math.sin(time * 0.25) * 0.2;
       lab.screens.forEach((screen, i) => { screen.position.y += Math.sin(time * 0.6 + i) * delta * 0.015; });
@@ -209,6 +220,8 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
         }
       });
       materials.forEach((m) => m.dispose()); lab.textures.forEach((t) => t.dispose());
+      robot.textures.forEach((texture) => texture.dispose());
+      if (import.meta.env.DEV) delete debugWindow.__robot;
       key.shadow.map?.dispose(); environment.dispose(); renderer.dispose(); canvas.remove();
       delete host.dataset['sceneReady'];
     },

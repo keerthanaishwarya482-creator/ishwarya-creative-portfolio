@@ -33,4 +33,5 @@ use the editor.
 - Load Three.js and its controls inside the technology demo's browser effect, resolve scene colors from CSS tokens, and dispose graphics on unmount; this keeps SSR safe and avoids leaked GPU resources.
 - Keep the robot's original model, laboratory, browser runtime, and React message interface separate; lazy-load the runtime from an effect so the portfolio remains server-renderable and a licensed model can replace the original independently.
 - Merge static meshes only within each movable robot joint and resolve materials from global CSS tokens; this reduces draw calls without breaking articulation or theme consistency.
+- Keep robot poses in renderer-independent `robot/motion.ts`; dev-only `window.__robot` exposes `lookAt(x,y)`, `sim(seconds)`, and `pose` for deterministic inspection, while `[data-scene-ready]` and stage draw-call/triangle attributes verify rendering without waiting on software GPU speed.
 - Expand the processor demo through the browser Fullscreen API with an overlay fallback and synchronized exit controls; this supports restricted previews and browsers without element fullscreen.

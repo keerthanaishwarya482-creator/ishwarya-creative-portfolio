@@ -25,5 +25,6 @@ describe("articulated portfolio robot", () => {
     });
     expect(meshes).toBeGreaterThan(20);
     expect(meshes).toBeLessThan(45);
+    robot.textures.forEach((texture) => texture.dispose());
   });
 });

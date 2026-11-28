@@ -9,3 +9,4 @@
 - [x] Upgrade section effects while preserving all content and links
 - [x] Verify desktop/mobile, accessibility, and existing navigation
 - [x] Add fullscreen and exit-fullscreen controls to the processor demo
+- [x] Refine robot realism: sculpted anatomy, mechanical details, materials, and natural movement
