@@ -222,11 +222,11 @@ export function TechnologyDemo() {
   }, []);
 
   return (
-    <section id="technology" className="relative scroll-mt-24 border-y border-border py-12 md:py-16" aria-labelledby="technology-title">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-5 px-5 md:px-8">
+    <section id="technology" className="relative scroll-mt-24 border-y border-border py-6 md:py-8" aria-labelledby="technology-title">
+      <div className="mx-auto flex w-full flex-wrap items-end justify-between gap-5 px-5 md:px-8">
         <div>
           <span className="badge"><Cpu size={12} />Technology</span>
-          <h2 id="technology-title" className="mt-4 font-display text-3xl font-bold tracking-normal md:text-4xl">Ideas in another dimension.</h2>
+          <h1 id="technology-title" className="mt-4 font-display text-3xl font-bold tracking-normal md:text-4xl">Ideas in another dimension.</h1>
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-glow" />CREATIVE CORE / 01</span>
       </div>
@@ -234,7 +234,7 @@ export function TechnologyDemo() {
       <div ref={host} className="technology-scene mt-4" data-status={status}>
         {status !== "ready" && <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{status === "loading" ? "Loading 3D…" : "3D is unavailable in this browser."}</div>}
       </div>
-      <div className="technology-controls mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+      <div className="technology-controls mx-auto flex w-full items-center justify-between gap-4 px-5 md:px-8">
         <span className="font-display text-sm text-muted-foreground">Code. Connect. Create.</span>
         <div className="flex gap-2">
           <Button variant="outline" size="icon" disabled={status !== "ready"} aria-label={paused ? "Play animation" : "Pause animation"} title={paused ? "Play animation" : "Pause animation"} onClick={() => { running.current = paused; setPaused(!paused); }}>{paused ? <Play /> : <Pause />}</Button>

@@ -6,10 +6,10 @@ import { HoloPanel } from "./HoloPanel";
 
 export function Certifications() {
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8">
-      <Reveal className="mb-12 max-w-2xl">
+    <section id="certifications" aria-labelledby="certifications-title" className="page-content">
+      <Reveal className="mb-7 max-w-2xl">
         <span className="badge">Certifications</span>
-        <h2 id="certifications-title" className="mt-4 font-display text-4xl font-bold md:text-5xl">Learning milestones.</h2>
+        <h1 id="certifications-title" className="mt-4 font-display text-3xl font-bold md:text-4xl">Learning milestones.</h1>
       </Reveal>
       {certifications.length === 0 ? (
         <Reveal className="flex items-center gap-5 border-y border-border py-8">
@@ -17,7 +17,7 @@ export function Certifications() {
           <p className="text-muted-foreground">Certificates coming soon.</p>
         </Reveal>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {certifications.map((certificate, index) => (
             <Reveal key={certificate.fileUrl} delay={(index % 2) * 80} className="h-full">
               <HoloPanel as="article" className="cert-panel flex h-full flex-col overflow-hidden">
@@ -28,12 +28,12 @@ export function Certifications() {
                     alt={certificate.title}
                     loading="lazy"
                     className={`cert-image w-full object-contain p-4 ${
-                      certificate.orientation === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"
+                      certificate.orientation === "landscape" ? "aspect-[4/3]" : "aspect-[4/3]"
                     }`}
                   />
                   </div>
                 ) : (
-                  <div className="flex aspect-[3/4] items-center justify-center border-b border-border bg-secondary">
+                  <div className="flex aspect-[4/3] items-center justify-center border-b border-border bg-secondary">
                     <FileText className="h-16 w-16 text-primary" aria-hidden="true" />
                   </div>
                 )}

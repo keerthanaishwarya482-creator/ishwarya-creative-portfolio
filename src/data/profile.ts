@@ -3,7 +3,6 @@
 export const profile = {
   name: "ISHWARYA V",
   email: "keerthanaishwarya481@gmail.com", // enables the contact form
-  phone: "+918838516010",
   github: "https://github.com/keerthanaishwarya482-creator",
   linkedin: "https://www.linkedin.com/in/ishwarya-venkatesh-708b7a392",
 };

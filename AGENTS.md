@@ -35,3 +35,7 @@ use the editor.
 - Merge static meshes only within each movable robot joint and resolve materials from global CSS tokens; this reduces draw calls without breaking articulation or theme consistency.
 - Keep robot poses in renderer-independent `robot/motion.ts`; dev-only `window.__robot` exposes `lookAt(x,y)`, `sim(seconds)`, and `pose` for deterministic inspection, while `[data-scene-ready]` and stage draw-call/triangle attributes verify rendering without waiting on software GPU speed.
 - Expand the processor demo through the browser Fullscreen API with an overlay fallback and synchronized exit controls; this supports restricted previews and browsers without element fullscreen.
+- Keep portfolio page bodies in reusable presentation modules and shared navigation/footer/chat in the root shell; each leaf owns metadata so pages remain independently shareable.
+- Retired login/admin URLs redirect home; leave existing stored contact messages and their access policies intact rather than weakening privacy when removing the dashboard.
+- Portfolio AI runs only through a validated server function with the gateway SDK and public owner facts; never include private messages or authentication data in its prompt.
+- Robot speech uses browser speech synthesis after an explicit user action and a shared speaking event to articulate the jaw; cancel audio on dismissal and unmount to avoid unsolicited or overlapping speech.

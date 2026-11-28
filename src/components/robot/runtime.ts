@@ -12,7 +12,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, host.clientWidth < 700 ? 1 : 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = host.clientWidth >= 700;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   host.appendChild(canvas);
@@ -34,8 +34,20 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   scene.fog = new THREE.Fog(background, 12, 31);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const room = new RoomEnvironment();
-  const environment = pmrem.fromScene(room, 0.04);
+  // Local broad softboxes supply clean reflections, not bright scene decoration.
+  const softboxMaterials: THREE.MeshBasicMaterial[] = [];
+  const softboxGeometry = new THREE.PlaneGeometry(3, 5);
+  for (const position of [[-4, 3, 3], [4, 3, 2], [0, 6, 0]]) {
+    const material = new THREE.MeshBasicMaterial({ color: palette.armor.clone().multiplyScalar(2.2), side: THREE.DoubleSide, toneMapped: false });
+    softboxMaterials.push(material);
+    const panel = new THREE.Mesh(softboxGeometry, material);
+    panel.position.set(position[0] ?? 0, position[1] ?? 0, position[2] ?? 0);
+    panel.lookAt(0, 2, 0); room.add(panel);
+  }
+  const environment = pmrem.fromScene(room, 0.06);
+  softboxGeometry.dispose(); softboxMaterials.forEach((material) => material.dispose());
   scene.environment = environment.texture;
+  scene.environmentIntensity = 0.65;
   room.dispose();
   pmrem.dispose();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 80);
@@ -46,7 +58,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   const lab = createLaboratory(palette, host.clientWidth < 700);
   scene.add(lab.root);
   scene.add(new THREE.HemisphereLight(palette.armor, palette.metal, 0.85));
-  const key = new THREE.DirectionalLight(palette.armor, 2.6);
+  const key = new THREE.DirectionalLight(palette.armor, 2.2);
   key.position.set(-3, 8, 6);
   key.castShadow = renderer.shadowMap.enabled;
   key.shadow.mapSize.set(1024, 1024);
@@ -54,11 +66,11 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   key.shadow.camera.top = 7; key.shadow.camera.bottom = -7;
   key.shadow.bias = -0.0005;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(palette.cyan, 1.5);
+  const rim = new THREE.DirectionalLight(palette.blue, 0.85);
   rim.position.set(6, 4, -3);
   scene.add(rim);
-  const violet = new THREE.PointLight(palette.violet, 15, 14);
-  violet.position.set(-3, 3, -3);
+  const violet = new THREE.DirectionalLight(palette.violet, 0.65);
+  violet.position.set(-1, 5, -3);
   scene.add(violet);
   const coreLight = new THREE.PointLight(palette.blue, 0.5, 2.5);
   coreLight.position.set(2.7, 3.7, 0.8);
@@ -67,6 +79,9 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
   const target = new THREE.Vector2();
   const raycaster = new THREE.Raycaster();
   let hovered = false;
+  let speaking = false;
+  const onSpeaking = (event: Event) => { if (event instanceof CustomEvent) speaking = event.detail === true; };
+  window.addEventListener("portfolio:speaking", onSpeaking);
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let visible = true;
   let dirty = true;
@@ -101,7 +116,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
       camera.fov = 37;
     } else {
       const narrow = width < 1050;
-      camera.position.set(0.4, 3.05, narrow ? 13.3 : 11.5);
+      camera.position.set(0.4, 3.05, narrow ? 11.2 : 9.6);
       camera.lookAt(0.4, 2.65, 0);
       camera.fov = 40;
     }
@@ -174,6 +189,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
       robot.body.position.y = pose.breath;
       robot.chest.scale.z = 1 + pose.breath;
       robot.eyes.scale.y = pose.blink;
+      robot.jaw.position.y = -0.17 - (speaking ? (0.5 + 0.5 * Math.sin(time * 21)) * 0.024 : 0);
       robot.eyes.position.x = target.x * 0.017;
       if (shoulder) shoulder.rotation.z = pose.shoulder;
       if (elbow) elbow.rotation.x = pose.elbow - elapsed * 0.04;
@@ -186,7 +202,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
       if (!mobile) camera.position.x = THREE.MathUtils.lerp(camera.position.x, 0.4 + target.x * 0.12, damping);
     }
     if (!paused) {
-      robot.eyesMaterial.color.lerp(hovered || greeting.amount > 0.2 ? palette.cyan : palette.blue, damping);
+      robot.eyesMaterial.color.lerp(hovered || speaking || greeting.amount > 0.2 ? palette.cyan : palette.blue, damping);
       lab.ringMaterial.opacity = hovered ? 0.95 : 0.65;
     }
     renderer.render(scene, camera);
@@ -206,6 +222,7 @@ export function mountRobotScene(host: HTMLDivElement, callbacks: { ready: () => 
       timeline?.kill();
       observer.disconnect(); intersection.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("portfolio:speaking", onSpeaking);
       window.removeEventListener("scroll", scroll);
       host.removeEventListener("pointerleave", onLeave);
       canvas.removeEventListener("pointerup", click);

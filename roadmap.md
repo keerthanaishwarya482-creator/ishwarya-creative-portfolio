@@ -10,3 +10,9 @@
 - [x] Verify desktop/mobile, accessibility, and existing navigation
 - [x] Add fullscreen and exit-fullscreen controls to the processor demo
 - [x] Refine robot realism: sculpted anatomy, mechanical details, materials, and natural movement
+- [ ] Split portfolio into compact separate pages with shared navigation
+- [ ] Remove public phone/WhatsApp and admin login/dashboard
+- [ ] Add freelancing interest and refined hover effects
+- [ ] Refine serious robot face and soft studio/rim lighting
+- [ ] Add robot speech and a working portfolio chatbot
+- [ ] Verify pages, contact submission, chat, and desktop/mobile scene

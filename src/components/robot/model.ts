@@ -43,7 +43,7 @@ export function createRobot(palette: RobotPalette) {
   machining.wrapS = machining.wrapT = THREE.RepeatWrapping;
   machining.repeat.set(3, 5);
   machining.needsUpdate = true;
-  const armor = new THREE.MeshPhysicalMaterial({ color: palette.armor, metalness: 0.32, roughness: 0.34, roughnessMap: machining, clearcoat: 0.35, clearcoatRoughness: 0.28 });
+  const armor = new THREE.MeshPhysicalMaterial({ color: palette.armor, metalness: 0.48, roughness: 0.28, roughnessMap: machining, clearcoat: 0.48, clearcoatRoughness: 0.22 });
   const metal = new THREE.MeshStandardMaterial({ color: palette.metal, metalness: 0.95, roughness: 0.36, roughnessMap: machining });
   const dark = new THREE.MeshStandardMaterial({ color: palette.dark, metalness: 0.68, roughness: 0.42, roughnessMap: machining });
   const energy = new THREE.MeshBasicMaterial({ color: palette.blue, toneMapped: false });
@@ -141,24 +141,37 @@ export function createRobot(palette: RobotPalette) {
   const head = new THREE.Group();
   head.position.set(0, 4.92, 0);
   body.add(head);
-  oval(head, 0.35, 0.43, 0.33, 0, 0.02, -0.03, armor);
+  // A helmeted, deliberate face: recessed optics, angled brow and machined jaw.
+  oval(head, 0.33, 0.4, 0.31, 0, 0.025, -0.035, armor);
   const face = add(head, new THREE.SphereGeometry(1, 32, 20, 0, Math.PI, 0.72, 1.58), dark, 0, 0.03, 0.004);
-  face.scale.set(0.352, 0.421, 0.349);
-  oval(head, 0.27, 0.14, 0.25, 0, -0.29, 0.005, armor);
-  box(head, 0.16, 0.012, 0.02, 0, -0.27, 0.255, dark, 0.004);
-  oval(head, 0.045, 0.12, 0.044, 0, -0.045, 0.339, metal);
-  const eyes = new THREE.Group();
-  head.add(eyes);
+  face.scale.set(0.332, 0.395, 0.327);
+  const crown = box(head, 0.31, 0.075, 0.19, 0, 0.31, 0.13, armor, 0.022);
+  crown.rotation.x = -0.2;
+  box(head, 0.02, 0.14, 0.015, 0, 0.255, 0.291, metal, 0.005);
+  const jaw = new THREE.Group();
+  jaw.name = "ArticulatedVoiceJaw";
+  jaw.position.set(0, -0.17, 0.01);
+  head.add(jaw);
+  const chinShape = new THREE.Shape();
+  chinShape.moveTo(-0.23, 0.015); chinShape.lineTo(-0.18, -0.16); chinShape.lineTo(-0.08, -0.22);
+  chinShape.lineTo(0.08, -0.22); chinShape.lineTo(0.18, -0.16); chinShape.lineTo(0.23, 0.015); chinShape.closePath();
+  add(jaw, new THREE.ExtrudeGeometry(chinShape, { depth: 0.07, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.025, bevelThickness: 0.02 }), armor, 0, 0, 0.2);
+  box(jaw, 0.14, 0.016, 0.014, 0, -0.043, 0.298, dark, 0.005);
+  box(head, 0.055, 0.13, 0.07, 0, -0.04, 0.32, metal, 0.015);
+  const eyes = new THREE.Group(); head.add(eyes);
   for (const side of [-1, 1]) {
-    oval(head, 0.105, 0.055, 0.035, side * 0.145, 0.073, 0.318, metal);
-    add(head, new THREE.CircleGeometry(0.047, 24), dark, side * 0.145, 0.073, 0.354);
-    ring(eyes, 0.029, 0.006, side * 0.145, 0.073, 0.357, eyesMaterial);
-    add(eyes, new THREE.CircleGeometry(0.012, 16), eyesMaterial, side * 0.145, 0.073, 0.358);
-    const ear = cylinder(head, 0.105, 0.065, side * 0.35, 0.02, -0.015);
-    ear.rotation.z = Math.PI / 2;
-    const earRing = ring(head, 0.065, 0.009, side * 0.386, 0.02, -0.015, energy);
-    earRing.rotation.y = Math.PI / 2;
-    screws(head, side * 0.22, -0.24, 0.21);
+    const cheek = box(head, 0.09, 0.17, 0.1, side * 0.245, -0.115, 0.24, armor, 0.02);
+    cheek.rotation.z = side * -0.25;
+    const socket = box(head, 0.18, 0.054, 0.035, side * 0.133, 0.073, 0.319, metal, 0.012);
+    socket.rotation.z = side * 0.12;
+    const optic = box(eyes, 0.132, 0.021, 0.012, side * 0.133, 0.069, 0.345, eyesMaterial, 0.006);
+    optic.rotation.z = side * 0.12;
+    const brow = box(head, 0.22, 0.055, 0.095, side * 0.13, 0.127, 0.293, armor, 0.013);
+    brow.rotation.z = side * 0.19;
+    box(head, 0.015, 0.13, 0.012, side * 0.267, 0.1, 0.258, dark, 0.004);
+    const ear = cylinder(head, 0.095, 0.06, side * 0.332, 0.02, -0.015); ear.rotation.z = Math.PI / 2;
+    const earRing = ring(head, 0.062, 0.007, side * 0.365, 0.02, -0.015, metal); earRing.rotation.y = Math.PI / 2;
+    screws(head, side * 0.23, -0.21, 0.28);
   }
   const shoulders: THREE.Group[] = [];
   const elbows: THREE.Group[] = [];
@@ -213,7 +226,7 @@ export function createRobot(palette: RobotPalette) {
     box(body, 0.35, 0.048, 0.62, x, -0.032, 0.12, dark, 0.018);
     for (let i = 0; i < 3; i++) box(body, 0.3, 0.015, 0.014, x, 0.05 + i * 0.024, 0.408, metal, 0.004);
   }
-  const groups = [body, chest, head, eyes, ...shoulders, ...elbows, ...wrists];
+  const groups = [body, chest, head, eyes, jaw, ...shoulders, ...elbows, ...wrists];
   groups.forEach(batchStatic);
-  return { root, body, chest, head, eyes, shoulders, elbows, wrists, energy, eyesMaterial, textures: [machining] };
+  return { root, body, chest, head, eyes, jaw, shoulders, elbows, wrists, energy, eyesMaterial, textures: [machining] };
 }
