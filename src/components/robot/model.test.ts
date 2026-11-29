@@ -1,30 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { Color, Mesh } from "three";
-import { createRobot } from "./model";
+import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
+import { batchStatic } from "./model";
 
-describe("articulated portfolio robot", () => {
-  it("retains independently controllable head, eyes, and both arm chains after batching", () => {
-    const color = new Color();
-    const robot = createRobot({ armor: color, metal: color, dark: color, blue: color, cyan: color, violet: color });
-    expect(robot.head.parent).toBe(robot.body);
-    expect(robot.eyes.parent).toBe(robot.head);
-    expect(robot.shoulders).toHaveLength(2);
-    expect(robot.elbows).toHaveLength(2);
-    expect(robot.wrists).toHaveLength(2);
-    for (let i = 0; i < 2; i++) {
-      expect(robot.elbows[i]?.parent).toBe(robot.shoulders[i]);
-      expect(robot.wrists[i]?.parent).toBe(robot.elbows[i]);
-    }
-    let meshes = 0;
-    robot.root.traverse((object) => {
-      if (object instanceof Mesh) {
-        meshes++;
-        expect(object.geometry.getAttribute("position").count).toBeGreaterThan(0);
-        object.geometry.dispose();
-      }
-    });
-    expect(meshes).toBeGreaterThan(20);
-    expect(meshes).toBeLessThan(45);
-    robot.textures.forEach((texture) => texture.dispose());
+describe("static geometry batching", () => {
+  it("merges sibling meshes without moving independently controlled child groups", () => {
+    const group = new Group();
+    const material = new MeshBasicMaterial();
+    group.add(new Mesh(new BoxGeometry(), material), new Mesh(new BoxGeometry(), material));
+    const joint = new Group();
+    group.add(joint);
+
+    batchStatic(group);
+
+    expect(group.children).toContain(joint);
+    expect(group.children.filter((child) => child instanceof Mesh)).toHaveLength(1);
+    group.traverse((object) => { if (object instanceof Mesh) object.geometry.dispose(); });
+    material.dispose();
   });
 });

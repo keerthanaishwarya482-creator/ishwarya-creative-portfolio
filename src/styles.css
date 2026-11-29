@@ -177,7 +177,7 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
 .site-main { min-height: calc(100svh - 153px); }
 .page-content { width: 100%; padding: 2.25rem 2rem; }
 .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); padding: 1.4rem 2rem; padding-right: 9rem; }
-.robot-hero { position: relative; min-height: 600px; height: calc(100svh - 235px); max-height: 800px; display: flex; align-items: center; overflow: hidden; }
+.robot-hero { position: relative; min-height: 600px; height: calc(100svh - 235px); display: flex; align-items: center; overflow: hidden; }
 .robot-stage { position: absolute; inset: 0; }
 .robot-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .robot-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 80%, transparent) 28%, transparent 55%), linear-gradient(0deg, var(--background), transparent 12%); }
@@ -186,8 +186,13 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
 .hero-introduction { width: 47%; }
 .hero-name { font-size: 4rem; letter-spacing: 0; }
 .hero-copy a, .hero-copy button { pointer-events: auto; }
-.robot-toolbar { position: absolute; z-index: 3; right: 2rem; bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
-.companion-message { position: absolute; z-index: 4; right: 2rem; top: 1.5rem; display: flex; gap: .65rem; width: min(330px, 40%); padding: .75rem; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 90%, transparent); backdrop-filter: blur(14px); animation: enter .6s ease both; }
+.robot-toolbar { position: absolute; z-index: 3; right: 2rem; bottom: 1rem; display: flex; align-items: center; gap: .75rem; }
+.voice-intro-button { height: auto; min-height: 2.5rem; gap: .5rem; border-radius: 999px; padding: .65rem 1rem; background: color-mix(in oklab, var(--card) 88%, transparent); backdrop-filter: blur(12px); }
+.voice-intro-button:hover { border-color: var(--primary); background: var(--secondary); }
+.voice-transcript { margin-top: .65rem; font-size: .75rem; color: var(--muted-foreground); }
+.voice-transcript summary { width: max-content; cursor: pointer; color: var(--primary); }
+.voice-transcript p { margin-top: .55rem; max-height: 10rem; overflow-y: auto; line-height: 1.6; }
+.companion-message { position: absolute; z-index: 4; left: 2rem; top: 1.5rem; display: flex; gap: .65rem; width: min(350px, 40%); padding: .75rem; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 90%, transparent); backdrop-filter: blur(14px); animation: enter .6s ease both; }
 .hero-scroll { position: absolute; z-index: 3; left: 2rem; bottom: 1.6rem; }
 .home-destinations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); }
 .destination-link { display: flex; align-items: center; gap: 1rem; padding: 1.6rem 2rem; border-right: 1px solid var(--border); transition: background .3s; }
@@ -218,7 +223,7 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
   .hero-name { font-size: 2.7rem; margin-top: 1rem; }
   .hero-introduction > .mt-6 { margin-top: 1rem; }
   .hero-introduction > .mt-8 { margin-top: 1.25rem; }
-  .companion-message { position: relative; order: 3; top: auto; right: auto; margin: 0 1rem 1rem; width: calc(100% - 2rem); }
+  .companion-message { position: relative; order: 3; top: auto; left: auto; margin: 0 1rem 1rem; width: calc(100% - 2rem); }
   .robot-toolbar { top: 280px; bottom: auto; right: 1rem; }
   .hero-scroll { display: none; }
   .home-destinations { grid-template-columns: 1fr; }

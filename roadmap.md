@@ -10,9 +10,13 @@
 - [x] Verify desktop/mobile, accessibility, and existing navigation
 - [x] Add fullscreen and exit-fullscreen controls to the processor demo
 - [x] Refine robot realism: sculpted anatomy, mechanical details, materials, and natural movement
-- [ ] Split portfolio into compact separate pages with shared navigation
-- [ ] Remove public phone/WhatsApp and admin login/dashboard
-- [ ] Add freelancing interest and refined hover effects
-- [ ] Refine serious robot face and soft studio/rim lighting
-- [ ] Add robot speech and a working portfolio chatbot
-- [ ] Verify pages, contact submission, chat, and desktop/mobile scene
+- [x] Split portfolio into compact separate pages with shared navigation
+- [x] Remove public phone/WhatsApp and admin login/dashboard
+- [x] Add freelancing interest and refined hover effects
+- [x] Refine serious robot face and soft studio/rim lighting
+- [x] Add robot speech and a working portfolio chatbot
+- [x] Verify pages, contact submission, chat, and desktop/mobile scene
+- [x] Change the public contact email to keerthanaishwarya482@gmail.com
+- [x] Add Ishwarya's full spoken robot introduction with a deeper, stronger voice
+- [x] Improve the robot's realistic 3D appearance and remove the location card
+- [x] Verify speech controls, robot rendering, contact links, and mobile layout

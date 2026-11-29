@@ -50,14 +50,10 @@ export function AboutPage() { return (
                   <img src={portrait.url} alt="Portrait of Ishwarya V" className="portrait aspect-[4/5] w-full object-cover object-top" />
                 </div>
               </div>
-              <div className="glow-card absolute -bottom-5 -left-3 w-max px-4 py-3 text-sm backdrop-blur">
-                <p className="text-xs text-muted-foreground">Based in</p>
-                <p className="font-semibold">Tamil Nadu, India</p>
-              </div>
             </Reveal>
             <Reveal delay={80} className="p-2 md:col-span-6">
               <div className="space-y-5 leading-relaxed text-muted-foreground">
-                <p>I'm studying B.Sc. Computer Science at Bon Secours College for Women. Most of my learning happens by building: small websites, practical tools and projects that solve real, everyday problems.</p>
+                <p>I'm a second-year B.Sc. Computer Science student at Bon Secours College for Women (Autonomous), Thanjavur. Most of my learning happens by building: small websites, practical tools and projects that solve real, everyday problems.</p>
                 <p>I enjoy creative web design and frontend development, and I'm always picking up new technologies along the way. What I love most is turning a rough idea into an interactive website that feels clear and considered.</p>
               <p>I'm also interested in freelancing — creating personal portfolios, responsive websites and practical digital tools while continuing to grow through real projects.</p>
                 <Button asChild variant="outline"><Link to="/services">Freelance interests <ArrowUpRight /></Link></Button>
